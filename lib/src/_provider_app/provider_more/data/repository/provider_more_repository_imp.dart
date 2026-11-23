@@ -6,7 +6,7 @@ import '../../../../../../core/core.dart';
 import '../../../../common/data/models/users/api_provider_model.dart';
 import '../../../../common/domain/entity/users/provider_entity.dart';
 import '../../domain/repository/provider_more_repository.dart';
-import '../../domain/use_cases/update_provider_profile_use_case.dart';
+import '../../domain/use_cases/provider_update_profile_use_case.dart';
 
 @Injectable(as: ProviderMoreRepository)
 class ProviderMoreRepositoryImp implements ProviderMoreRepository {
@@ -25,7 +25,7 @@ class ProviderMoreRepositoryImp implements ProviderMoreRepository {
   }
 
   @override
-  DomainServiceType<ProviderEntity> updateUserData(UpdateProviderProfileParams params) async {
+  DomainServiceType<ProviderEntity> updateUserData(ProviderUpdateProfileParams params) async {
     return await failureCollect<ProviderEntity>(() async {
       final result = await _apiHelper.post(url: ApiConstants.addToApiUrlPath("profile"), body: params.toMap);
       final ProviderEntity data = ApiProviderModel.fromJson(result['data']['user']).map;

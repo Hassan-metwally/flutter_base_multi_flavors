@@ -8,8 +8,8 @@ import '../../../../material/auth_states/unauthenticated_bottom_sheet.dart';
 import '../../../../material/media/svg_icon.dart';
 import '../../../../material/offstage.dart';
 import '../../notifications/helpers/firebase/firebase_helper.dart';
-import '../home/presentation/provider_home_page.dart';
-import '../more/presentation/more_page/provider_more_page.dart';
+import '../provider_home/presentation/provider_home_page.dart';
+import '../provider_more/presentation/provider_more_page/provider_more_page.dart';
 import 'models/provider_main_page_tabs_enum.dart';
 import 'observer/provider_main_page_observer.dart';
 

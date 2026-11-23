@@ -4,10 +4,10 @@
 // import 'package:thoad/src/more/domain/repository/more_repository.dart';
 
 // @Injectable()
-// class ToggleNotificationUseCase extends IUseCase<bool, bool> {
-//   final MoreRepository _repository;
+// class ProviderToggleNotificationUseCase extends IUseCase<bool, bool> {
+//   final ProviderMoreRepository _repository;
 
-//   ToggleNotificationUseCase(this._repository);
+//   ProviderToggleNotificationUseCase(this._repository);
 //   @override
 //   Future<Either<Failure, bool>> call(bool params) async {
 //     return await _repository.updateUserData(params);

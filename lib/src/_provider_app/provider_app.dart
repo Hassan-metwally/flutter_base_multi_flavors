@@ -15,8 +15,8 @@ import '../../environment_configs.dart';
 import '../authentication/presentation/login/login_cubit.dart';
 import '../authentication/presentation/login/provider_login_page.dart';
 import '../common/presentation/splash/splash_page.dart';
-import 'main_page/provider_main_page.dart';
-import 'onboarding/provider_onboarding_page.dart';
+import 'Provider_main_page/provider_main_page.dart';
+import 'provider_onboarding/provider_onboarding_page.dart';
 
 class ProviderApp extends StatelessWidget {
   const ProviderApp({super.key});

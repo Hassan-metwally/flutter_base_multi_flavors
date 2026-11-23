@@ -10,8 +10,8 @@ import '../../../material/auth_states/unauthenticated_bottom_sheet.dart';
 import '../../../material/media/svg_icon.dart';
 import '../../../material/offstage.dart';
 import '../../notifications/helpers/firebase/firebase_helper.dart';
-import '../home/presentation/client_home_page.dart';
-import '../more/presentation/more_page/client_more_page.dart';
+import '../client_home/presentation/client_home_page.dart';
+import '../client_more/presentation/client_more_page/client_more_page.dart';
 import 'models/client_main_page_tabs_enum.dart';
 import 'observer/client_main_page_observer.dart';
 

@@ -6,10 +6,10 @@ import '../../../src/_client_app/addresses/presentation/my_addresses/my_addresse
 import '../../../src/_client_app/addresses/presentation/my_addresses/my_addresses_page.dart';
 import '../../../src/_client_app/client_app.dart';
 
-import '../../../src/_client_app/more/presentation/personal_profile/client_personal_profile_cubit.dart';
-import '../../../src/_client_app/more/presentation/personal_profile/client_personal_profile_page.dart';
-import '../../../src/_provider_app/more/presentation/personal_profile/provider_personal_profile_cubit.dart';
-import '../../../src/_provider_app/more/presentation/personal_profile/provider_personal_profile_page.dart';
+import '../../../src/_client_app/client_more/presentation/client_personal_profile/client_personal_profile_cubit.dart';
+import '../../../src/_client_app/client_more/presentation/client_personal_profile/client_personal_profile_page.dart';
+import '../../../src/_provider_app/provider_more/presentation/provider_personal_profile/provider_personal_profile_cubit.dart';
+import '../../../src/_provider_app/provider_more/presentation/provider_personal_profile/provider_personal_profile_page.dart';
 import '../../../src/_provider_app/provider_app.dart';
 import '../../../src/authentication/presentation/_client_register/client_register_cubit.dart';
 import '../../../src/authentication/presentation/_client_register/client_register_page.dart';

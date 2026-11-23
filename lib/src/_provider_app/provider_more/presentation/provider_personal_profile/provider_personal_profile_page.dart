@@ -1,25 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../../core/core.dart';
-import '../../../../../material/app_fail_widget.dart';
-import '../../../../../material/app_loading_widget.dart';
-import '../../../../../material/buttons/app_button.dart';
-import '../../../../../material/inputs/avatar_field.dart';
-import '../../../../../material/inputs/intel_phone/phone_field.dart';
-import '../../../../../material/inputs/name_field.dart';
-import '../../../../../material/inputs/validator_field/validator_field.dart';
-import '../../../../../material/spin_kit_loading_widget.dart';
-import '../../../../../material/toast/app_toast.dart';
-import '../../../../authentication/presentation/update_phone/update_phone_page.dart';
-import '../../../../common/domain/entity/users/client_entity.dart';
-import '../../../main_page/models/client_main_page_tabs_enum.dart';
-import '../../../main_page/observer/client_main_page_observer.dart';
-import '../../domain/use_cases/update_client_profile_use_case.dart';
-import 'client_personal_profile_cubit.dart';
+import '../../../../../../core/core.dart';
+import '../../../../../../material/app_fail_widget.dart';
+import '../../../../../../material/app_loading_widget.dart';
+import '../../../../../../material/buttons/app_button.dart';
+import '../../../../../../material/inputs/avatar_field.dart';
+import '../../../../../../material/inputs/intel_phone/phone_field.dart';
+import '../../../../../../material/inputs/name_field.dart';
+import '../../../../../../material/inputs/validator_field/validator_field.dart';
+import '../../../../../../material/spin_kit_loading_widget.dart';
+import '../../../../../../material/toast/app_toast.dart';
 
-class ClientPersonalProfilePage extends StatelessWidget {
-  const ClientPersonalProfilePage({super.key});
+import '../../../../authentication/presentation/update_phone/update_phone_page.dart';
+import '../../../../common/domain/entity/users/provider_entity.dart';
+import '../../../Provider_main_page/models/provider_main_page_tabs_enum.dart';
+import '../../../Provider_main_page/observer/provider_main_page_observer.dart';
+import '../../domain/use_cases/provider_update_profile_use_case.dart';
+import 'provider_personal_profile_cubit.dart';
+
+class ProviderPersonalProfilePage extends StatelessWidget {
+  const ProviderPersonalProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -35,18 +36,18 @@ class ClientPersonalProfilePage extends StatelessWidget {
           ),
         ),
       ),
-      body: BlocSelector<ClientPersonalProfileCubit, ClientPersonalProfileState, Async<ClientEntity>>(
+      body: BlocSelector<ProviderPersonalProfileCubit, ProviderPersonalProfileState, Async<ProviderEntity>>(
         selector: (state) {
           return state.getDataState;
         },
         builder: (context, state) {
-          final clientData = state.data;
-          if (state.isSuccess && clientData != null) {
-            return _PageBody(client: clientData);
+          final userData = state.data;
+          if (state.isSuccess && userData != null) {
+            return _PageBody(user: userData);
           } else if (state.isLoading) {
             return const SpinKitLoadingWidget();
           } else if (state.isFailure) {
-            return AppFailWidget(onRetry: context.read<ClientPersonalProfileCubit>().getData);
+            return AppFailWidget(onRetry: context.read<ProviderPersonalProfileCubit>().getData);
           }
           return const SizedBox();
         },
@@ -56,9 +57,9 @@ class ClientPersonalProfilePage extends StatelessWidget {
 }
 
 class _PageBody extends StatefulWidget {
-  const _PageBody({required this.client});
+  const _PageBody({required this.user});
 
-  final ClientEntity client;
+  final ProviderEntity user;
 
   @override
   State<_PageBody> createState() => __PageBodyState();
@@ -72,8 +73,8 @@ class __PageBodyState extends State<_PageBody> {
   void _onSavePressed() {
     final isValidForm = formKey.currentState?.validate() ?? false;
     if (isValidForm) {
-      final params = UpdateClientProfileParams(image: _avatorController.value, name: _nameController.text);
-      context.read<ClientPersonalProfileCubit>().updateProfile(params);
+      final params = ProviderUpdateProfileParams(image: _avatorController.value, name: _nameController.text);
+      context.read<ProviderPersonalProfileCubit>().updateProfile(params);
     }
   }
 
@@ -81,7 +82,7 @@ class __PageBodyState extends State<_PageBody> {
     AppToasts.success(context, message: appLocalizer.personalProfileUpdateSuccessMessage);
     AppAuthenticationBloc.of(context).add(const AuthenticatedEvent());
     await Future.delayed(const Duration(milliseconds: 1500), () {
-      ClientMainPageUpdater.notifyOnChangedCallbacks(ClientMainPageTabsEnum.more);
+      ProviderMainPageUpdater.notifyOnChangedCallbacks(ProviderMainPageTabsEnum.more);
       if (mounted) {
         Navigator.of(context).popUntil((route) => route.isFirst);
       }
@@ -91,13 +92,13 @@ class __PageBodyState extends State<_PageBody> {
   @override
   void initState() {
     super.initState();
-    _avatorController = ValidatorFieldController<AttachmentEntity?>(initialValue: widget.client.avatar);
-    _nameController = TextEditingController(text: widget.client.name);
+    _avatorController = ValidatorFieldController<AttachmentEntity?>(initialValue: widget.user.avatar);
+    _nameController = TextEditingController(text: widget.user.name);
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<ClientPersonalProfileCubit, ClientPersonalProfileState>(
+    return BlocListener<ProviderPersonalProfileCubit, ProviderPersonalProfileState>(
       listener: (context, state) {
         if (state.updateDataState.isSuccess) {
           AppLoadingWidget.removeOverlay();
@@ -121,20 +122,21 @@ class __PageBodyState extends State<_PageBody> {
                     ProfileAvatarWidget(controller: _avatorController),
                     const SizedBox(height: 20),
                     NameField(controller: _nameController, lable: appLocalizer.providerName, hint: appLocalizer.enterProviderName),
+
                     const SizedBox(height: 20),
                     Row(
                       spacing: 8,
                       children: [
                         Expanded(
                           flex: 3,
-                          child: PhoneField(controller: TextEditingController(text: widget.client.mobile), readOnly: true),
+                          child: PhoneField(controller: TextEditingController(text: widget.user.mobile), readOnly: true),
                         ),
                         Expanded(
                           child: Padding(
                             padding: const EdgeInsets.only(top: 20.0),
                             child: OutlinedButton(
                               onPressed: () {
-                                UpdatePhonePage.show(context, phone: widget.client.mobile);
+                                UpdatePhonePage.show(context, phone: widget.user.mobile);
                               },
                               style: OutlinedButton.styleFrom(
                                 padding: EdgeInsets.zero,
@@ -149,6 +151,7 @@ class __PageBodyState extends State<_PageBody> {
                       ],
                     ),
                     const SizedBox(height: 20),
+
                     const SizedBox(height: 20),
                   ],
                 ),

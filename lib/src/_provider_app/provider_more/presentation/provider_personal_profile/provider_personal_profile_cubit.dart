@@ -4,8 +4,8 @@ import 'package:injectable/injectable.dart';
 
 import '../../../../../../core/core.dart';
 import '../../../../common/domain/entity/users/provider_entity.dart';
-import '../../domain/use_cases/get_provider_profile_use_case.dart';
-import '../../domain/use_cases/update_provider_profile_use_case.dart';
+import '../../domain/use_cases/provider_get_profile_use_case.dart';
+import '../../domain/use_cases/provider_update_profile_use_case.dart';
 
 part 'provider_personal_profile_state.dart';
 
@@ -13,8 +13,8 @@ part 'provider_personal_profile_state.dart';
 class ProviderPersonalProfileCubit extends Cubit<ProviderPersonalProfileState> {
   ProviderPersonalProfileCubit(this._getUserDataUseCase, this._updateUserDataUseCase) : super(const ProviderPersonalProfileState.initial());
 
-  final GetProviderProfileUseCase _getUserDataUseCase;
-  final UpdateProviderProfileUseCase _updateUserDataUseCase;
+  final ProviderGetProfileUseCase _getUserDataUseCase;
+  final ProviderUpdateProfileUseCase _updateUserDataUseCase;
 
   void getData() async {
     emit(state.copyWith(getDataState: const Async.loading()));
@@ -29,7 +29,7 @@ class ProviderPersonalProfileCubit extends Cubit<ProviderPersonalProfileState> {
     );
   }
 
-  void updateProfile(UpdateProviderProfileParams params) async {
+  void updateProfile(ProviderUpdateProfileParams params) async {
     emit(state.copyWith(updateDataState: const Async.loading()));
     final result = await _updateUserDataUseCase(params);
     result.fold(

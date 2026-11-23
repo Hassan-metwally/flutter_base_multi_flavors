@@ -51,29 +51,29 @@ import '../../src/_client_app/cart/presentation/update_cart_delivery_fees/update
     as _i308;
 import '../../src/_client_app/cart/presentation/upsert_cart_item/upsert_cart_item_cubit.dart'
     as _i293;
-import '../../src/_client_app/more/data/repository/client_more_repository_imp.dart'
+import '../../src/_client_app/client_more/data/repository/client_more_repository_imp.dart'
     as _i754;
-import '../../src/_client_app/more/domain/repository/client_more_repository.dart'
+import '../../src/_client_app/client_more/domain/repository/client_more_repository.dart'
     as _i297;
-import '../../src/_client_app/more/domain/use_cases/get_client_profile_use_case.dart'
+import '../../src/_client_app/client_more/domain/use_cases/get_client_profile_use_case.dart'
     as _i649;
-import '../../src/_client_app/more/domain/use_cases/update_client_profile_use_case.dart'
+import '../../src/_client_app/client_more/domain/use_cases/update_client_profile_use_case.dart'
     as _i411;
-import '../../src/_client_app/more/presentation/more_page/client_more_cubit.dart'
+import '../../src/_client_app/client_more/presentation/client_more_page/client_more_cubit.dart'
     as _i307;
-import '../../src/_client_app/more/presentation/personal_profile/client_personal_profile_cubit.dart'
+import '../../src/_client_app/client_more/presentation/client_personal_profile/client_personal_profile_cubit.dart'
     as _i291;
-import '../../src/_provider_app/more/data/repository/provider_more_repository_imp.dart'
+import '../../src/_provider_app/provider_more/data/repository/provider_more_repository_imp.dart'
     as _i943;
-import '../../src/_provider_app/more/domain/repository/provider_more_repository.dart'
+import '../../src/_provider_app/provider_more/domain/repository/provider_more_repository.dart'
     as _i1016;
-import '../../src/_provider_app/more/domain/use_cases/get_provider_profile_use_case.dart'
+import '../../src/_provider_app/provider_more/domain/use_cases/provider_get_profile_use_case.dart'
     as _i519;
-import '../../src/_provider_app/more/domain/use_cases/update_provider_profile_use_case.dart'
+import '../../src/_provider_app/provider_more/domain/use_cases/provider_update_profile_use_case.dart'
     as _i255;
-import '../../src/_provider_app/more/presentation/more_page/provider_more_cubit.dart'
+import '../../src/_provider_app/provider_more/presentation/provider_more_page/provider_more_cubit.dart'
     as _i362;
-import '../../src/_provider_app/more/presentation/personal_profile/provider_personal_profile_cubit.dart'
+import '../../src/_provider_app/provider_more/presentation/provider_personal_profile/provider_personal_profile_cubit.dart'
     as _i183;
 import '../../src/ads/data/datasources/ads_datasource.dart' as _i268;
 import '../../src/ads/data/repositories/ads_repository_impl.dart' as _i331;
@@ -405,12 +405,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i482.RatingRepository>(
       () => _i665.RatingRepositoryImpl(gh<_i995.RatingDatasource>()),
     );
-    gh.factory<_i519.GetProviderProfileUseCase>(
+    gh.factory<_i519.ProviderGetProfileUseCase>(
       () =>
-          _i519.GetProviderProfileUseCase(gh<_i1016.ProviderMoreRepository>()),
+          _i519.ProviderGetProfileUseCase(gh<_i1016.ProviderMoreRepository>()),
     );
-    gh.factory<_i255.UpdateProviderProfileUseCase>(
-      () => _i255.UpdateProviderProfileUseCase(
+    gh.factory<_i255.ProviderUpdateProfileUseCase>(
+      () => _i255.ProviderUpdateProfileUseCase(
         gh<_i1016.ProviderMoreRepository>(),
       ),
     );
@@ -446,8 +446,8 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i183.ProviderPersonalProfileCubit>(
       () => _i183.ProviderPersonalProfileCubit(
-        gh<_i519.GetProviderProfileUseCase>(),
-        gh<_i255.UpdateProviderProfileUseCase>(),
+        gh<_i519.ProviderGetProfileUseCase>(),
+        gh<_i255.ProviderUpdateProfileUseCase>(),
       ),
     );
     gh.factory<_i513.DeleteLocationUseCase>(
