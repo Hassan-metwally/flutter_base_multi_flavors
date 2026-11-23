@@ -8,30 +8,25 @@ class _ProviderHomeBody extends StatefulWidget {
 }
 
 class _ProviderHomeBodyState extends State<_ProviderHomeBody> {
+  Future<void> Function()? _refreshServiceOrders;
+  Future<void> _onRefresh() {
+    return Future.wait([_refreshServiceOrders?.call() ?? Future<void>.value()]);
+  }
+
+  void _bindServiceOrders(Future<void> Function()? refresh) => _refreshServiceOrders = refresh;
+
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: LiquidPullToRefresh(
-        backgroundColor: AppColors.primary,
-        color: Colors.transparent,
-        showChildOpacityTransition: false,
-        onRefresh: () async {
-          setState(() {});
-        },
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.symmetric(vertical: 10.0),
-          child: Column(
-            children: [
-              // ProviderStatisticsWidget(key: UniqueKey()),
-              const SizedBox(height: 16),
-              _ServiceOrdersSection(key: UniqueKey()),
-              const SizedBox(height: 16),
-              // _ProductsOrdersSection(key: UniqueKey()),
-              // const SizedBox(height: 100),
-            ],
-          ),
-        ),
+    return LiquidPullToRefresh(
+      color: AppColors.backgroundColor,
+      backgroundColor: AppColors.primary,
+      onRefresh: _onRefresh,
+      child: CustomScrollView(
+        slivers: [
+          const SliverToBoxAdapter(child: SizedBox(height: 16)),
+          SliverToBoxAdapter(child: _ServiceOrdersSection(onBindRefresh: _bindServiceOrders)),
+          const SliverToBoxAdapter(child: SizedBox(height: 16)),
+        ],
       ),
     );
   }

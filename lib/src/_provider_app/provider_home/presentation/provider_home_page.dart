@@ -18,7 +18,15 @@ class ProviderHomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      body: SafeArea(top: false, child: Column(children: [_ProviderHomeAppBar(), _ProviderHomeBody()])),
+      body: SafeArea(
+        top: false,
+        child: Column(
+          children: [
+            _ProviderHomeAppBar(),
+            Expanded(child: _ProviderHomeBody()),
+          ],
+        ),
+      ),
     );
   }
 }

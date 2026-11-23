@@ -1,25 +1,24 @@
 part of '../provider_home_page.dart';
 
-class _ServiceOrdersSection extends StatelessWidget {
-  const _ServiceOrdersSection({super.key});
+class _ServiceOrdersSection extends StatefulWidget {
+  const _ServiceOrdersSection({this.onBindRefresh});
+
+  final void Function(Future<void> Function()? refresh)? onBindRefresh;
 
   @override
-  Widget build(BuildContext context) {
-    return _ServiceOrdersSectionBody();
+  State<_ServiceOrdersSection> createState() => _ServiceOrdersSectionState();
+}
+
+class _ServiceOrdersSectionState extends State<_ServiceOrdersSection> {
+  @override
+  void dispose() {
+    widget.onBindRefresh?.call(null);
+    super.dispose();
   }
-}
 
-class _ServiceOrdersSectionBody extends StatefulWidget {
-  const _ServiceOrdersSectionBody();
-
-  @override
-  State<_ServiceOrdersSectionBody> createState() => __ServiceOrdersSectionBodyState();
-}
-
-class __ServiceOrdersSectionBodyState extends State<_ServiceOrdersSectionBody> {
   @override
   Widget build(BuildContext context) {
     // return ProviderHomeServiceOrders();
-    return SizedBox();
+    return const SizedBox();
   }
 }
